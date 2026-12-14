@@ -1,8 +1,14 @@
-function App() {
+import { Feed } from "./components/Feed";
+import { Header } from "./components/Header";
+import { Layout } from "./components/Layout";
+import { WhoToFollow } from "./components/WhoToFollow";
+import { posts, users } from "./data/seed";
+
+export function App() {
   return (
-    <main>
-      <h1>Chirpy</h1>
-    </main>
+    <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
+      <Feed posts={posts} />
+    </Layout>
   );
 }
 
