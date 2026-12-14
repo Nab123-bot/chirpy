@@ -1,0 +1,28 @@
+export interface User {
+  id: string;
+  username: string;
+  displayName: string;
+  avatarUrl: string;
+  bio: string;
+}
+
+interface BasePost {
+  id: string;
+  author: User;
+  content: string;
+  createdAt: string;
+  likes: number;
+  comments: number;
+}
+
+export interface TextPost extends BasePost {
+  kind: "text";
+}
+
+export interface ImagePost extends BasePost {
+  kind: "image";
+  imageUrl: string;
+  imageAlt?: string;
+}
+
+export type Post = TextPost | ImagePost;

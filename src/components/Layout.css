@@ -1,0 +1,15 @@
+.layout__body {
+  max-width: 980px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .layout__body {
+    grid-template-columns: 1fr;
+  }
+}

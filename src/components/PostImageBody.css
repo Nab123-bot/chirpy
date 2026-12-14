@@ -1,0 +1,16 @@
+/* src/components/PostImageBody.css */
+.post-image-body {
+  margin-bottom: 0.75rem;
+}
+
+.post-image-body__caption {
+  margin: 0 0 0.6rem;
+}
+
+.post-image-body__img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}

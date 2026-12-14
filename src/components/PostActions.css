@@ -1,0 +1,20 @@
+/* src/components/PostActions.css */
+.post-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.post-actions__btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.post-actions__btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

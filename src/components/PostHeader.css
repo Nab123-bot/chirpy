@@ -1,0 +1,26 @@
+/* src/components/PostHeader.css */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-header__meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-header__name {
+  font-weight: 700;
+}
+
+.post-header__handle,
+.post-header__time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.post-header__time {
+  margin-left: auto;
+}
