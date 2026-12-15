@@ -1,13 +1,18 @@
-// src/components/WhoToFollowItem.tsx
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
 import "./WhoToFollowItem.css";
 
 interface WhoToFollowItemProps {
   user: User;
+  isFollowing: boolean;
+  onToggleFollow: () => void;
 }
 
-export function WhoToFollowItem({ user }: WhoToFollowItemProps) {
+export function WhoToFollowItem({
+  user,
+  isFollowing,
+  onToggleFollow,
+}: WhoToFollowItemProps) {
   return (
     <li className="follow-item">
       <Avatar user={user} size={40} />
@@ -15,8 +20,13 @@ export function WhoToFollowItem({ user }: WhoToFollowItemProps) {
         <span className="follow-item__name">{user.displayName}</span>
         <span className="follow-item__handle">@{user.username}</span>
       </div>
-      <button type="button" className="follow-item__btn">
-        Suivre
+      <button
+        type="button"
+        className="follow-item__btn btn--outline"
+        aria-pressed={isFollowing}
+        onClick={onToggleFollow}
+      >
+        {isFollowing ? "Suivi" : "Suivre"}
       </button>
     </li>
   );

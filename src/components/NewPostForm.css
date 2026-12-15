@@ -1,0 +1,59 @@
+/* src/components/NewPostForm.css */
+.post-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.post-form__textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.post-form__textarea[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.post-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.post-form__counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.post-form__counter.is-warning {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.post-form__counter.is-over {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
