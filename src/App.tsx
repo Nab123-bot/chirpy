@@ -1,50 +1,37 @@
 import { useState } from "react";
 import { Feed } from "./components/Feed";
-import { FeedToolbar } from "/Users/macbookair/chirpy/src/components/FeedToolbar.tsx";
-import type { SortMode } from "/Users/macbookair/chirpy/src/components/FeedToolbar.tsx";
+import { FeedToolbar } from "./components/FeedToolbar";
+import type { SortMode } from "./components/FeedToolbar";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
-import { NewPostForm } from "/Users/macbookair/chirpy/src/components/NewPostForm.tsx";
+import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post } from "./types";
+import { useCreatePost } from "./hooks/useCreatePost";
+import { usePosts } from "./hooks/usePosts";
+import { useToggleLike } from "./hooks/useToggleLike";
 
 export function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const { data: posts = [], isPending, error } = usePosts();
+  const createPost = useCreatePost();
+  const toggleLike = useToggleLike();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   const [followingIds, setFollowingIds] = useState<string[]>([]);
 
-  function toggleLike(postId: string) {
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? {
-              ...p,
-              likedByMe: !p.likedByMe,
-              likes: p.likes + (p.likedByMe ? -1 : 1),
-            }
-          : p,
-      ),
-    );
-  }
+  if (isPending) return <p>Chargement…</p>;
+  if (error) return <p role="alert">Erreur : {error.message}</p>;
 
   function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      kind: "text",
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      comments: 0,
-      likedByMe: false,
-    };
-    setPosts((prev) => [newPost, ...prev]);
+    createPost.mutate(content);
   }
 
-  function handleDeletePost(postId: string) {
-    setPosts((prev) => prev.filter((p) => p.id !== postId));
+  function handleToggleLike(postId: string) {
+    toggleLike.mutate(postId);
+  }
+
+  function handleDeletePost() {
+    // À brancher avec useDeletePost (Partie 4 - E1)
   }
 
   function toggleFollow(userId: string) {
@@ -55,7 +42,10 @@ export function App() {
     );
   }
 
-  // Valeurs dérivées (calculées au rendu, jamais dans useState)
+  const suggestedUsers = Array.from(
+    new Map(posts.map((p) => [p.author.id, p.author])).values(),
+  );
+
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredPosts = normalizedQuery
     ? posts.filter((p) => p.content.toLowerCase().includes(normalizedQuery))
@@ -73,13 +63,18 @@ export function App() {
       header={<Header followingCount={followingIds.length} />}
       sidebar={
         <WhoToFollow
-          users={users}
+          users={suggestedUsers}
           followingIds={followingIds}
           onToggleFollow={toggleFollow}
         />
       }
     >
       <NewPostForm onCreate={handleCreate} />
+      {createPost.error && (
+        <p className="field__error" role="alert">
+          Erreur lors de la publication : {createPost.error.message}
+        </p>
+      )}
       <FeedToolbar
         query={searchQuery}
         onQueryChange={setSearchQuery}
@@ -89,7 +84,7 @@ export function App() {
       <Feed
         posts={displayedPosts}
         searchQuery={searchQuery}
-        onToggleLike={toggleLike}
+        onToggleLike={handleToggleLike}
         onDeletePost={handleDeletePost}
       />
     </Layout>

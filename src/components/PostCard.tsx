@@ -29,7 +29,7 @@ export function PostCard({ post, onToggleLike, onDelete }: PostCardProps) {
       )}
       <PostActions
         likes={post.likes}
-        comments={post.comments}
+        comments={post.comments ?? 0}
         liked={post.likedByMe}
         onToggleLike={onToggleLike}
         canDelete={isOwnPost}
