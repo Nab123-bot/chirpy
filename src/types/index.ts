@@ -15,7 +15,7 @@ interface BasePost {
   likes: number;
   likedByMe: boolean;
   comments?: number;
-  bookmarkedByMe?: boolean;
+  favoritedByMe?: boolean;
 }
 
 export interface TextPost extends BasePost {

@@ -7,9 +7,15 @@ import "./NewPostForm.css";
 
 interface NewPostFormProps {
   onCreate: (content: string) => void;
+  isSubmitting: boolean;
+  serverError: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({
+  onCreate,
+  isSubmitting,
+  serverError,
+}: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -22,6 +28,8 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         : "post-form__counter";
 
   function submitPost() {
+    if (isSubmitting) return;
+
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0]?.message ?? "Message invalide");
@@ -63,17 +71,24 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           aria-invalid={error !== null}
+          disabled={isSubmitting}
         />
       </Field>
+
+      {serverError && (
+        <p className="field__error" role="alert">
+          Erreur lors de la publication : {serverError}
+        </p>
+      )}
 
       <div className="post-form__footer">
         <span className={counterClass}>{remaining}</span>
         <button
           type="submit"
           className="btn btn--primary"
-          disabled={content.trim().length === 0}
+          disabled={content.trim().length === 0 || isSubmitting}
         >
-          Poster
+          {isSubmitting ? "Publication…" : "Poster"}
         </button>
       </div>
     </form>

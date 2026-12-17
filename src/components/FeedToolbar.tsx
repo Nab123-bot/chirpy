@@ -8,6 +8,8 @@ interface FeedToolbarProps {
   onQueryChange: (value: string) => void;
   sortMode: SortMode;
   onSortModeChange: (mode: SortMode) => void;
+  onlyBookmarks: boolean;
+  onToggleBookmarks: () => void;
 }
 
 export function FeedToolbar({
@@ -15,6 +17,8 @@ export function FeedToolbar({
   onQueryChange,
   sortMode,
   onSortModeChange,
+  onlyBookmarks,
+  onToggleBookmarks,
 }: FeedToolbarProps) {
   function handleSearchChange(e: ChangeEvent<HTMLInputElement>) {
     onQueryChange(e.target.value);
@@ -52,6 +56,16 @@ export function FeedToolbar({
           onClick={() => onSortModeChange("popular")}
         >
           Populaires
+        </button>
+      </div>
+      <div className="segmented" role="group" aria-label="Filtrer les posts">
+        <button
+          type="button"
+          className="segmented__btn"
+          aria-pressed={onlyBookmarks}
+          onClick={onToggleBookmarks}
+        >
+          Favoris
         </button>
       </div>
     </div>

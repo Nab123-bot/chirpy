@@ -3,17 +3,17 @@ import "./Layout.css";
 
 interface LayoutProps {
   header: ReactNode;
-  sidebar: ReactNode;
+  sidebar?: ReactNode;
   children: ReactNode;
 }
 
 export function Layout({ header, sidebar, children }: LayoutProps) {
   return (
     <div className="layout">
-      <div className="layout__header">{header}</div>
-      <div className="layout__body">
+      <header className="layout__header">{header}</header>
+      <div className={sidebar ? "layout__body" : "layout__body layout__body--single"}>
         <main className="layout__main">{children}</main>
-        <aside className="layout__sidebar">{sidebar}</aside>
+        {sidebar && <aside className="layout__sidebar">{sidebar}</aside>}
       </div>
     </div>
   );

@@ -1,4 +1,3 @@
-import { currentUser } from "../data/seed";
 import type { Post } from "../types";
 import { PostActions } from "./PostActions";
 import { PostBody } from "./PostBody";
@@ -8,12 +7,22 @@ import "./PostCard.css";
 
 interface PostCardProps {
   post: Post;
+  currentUsername: string;
   onToggleLike: () => void;
+  onToggleBookmark: () => void;
   onDelete: () => void;
+  deleteError: string | null;
 }
 
-export function PostCard({ post, onToggleLike, onDelete }: PostCardProps) {
-  const isOwnPost = post.author.id === currentUser.id;
+export function PostCard({
+  post,
+  currentUsername,
+  onToggleLike,
+  onToggleBookmark,
+  onDelete,
+  deleteError,
+}: PostCardProps) {
+  const isOwnPost = post.author.username === currentUsername;
 
   return (
     <article className="post-card">
@@ -32,9 +41,16 @@ export function PostCard({ post, onToggleLike, onDelete }: PostCardProps) {
         comments={post.comments ?? 0}
         liked={post.likedByMe}
         onToggleLike={onToggleLike}
+        bookmarked={Boolean(post.favoritedByMe)}
+        onToggleBookmark={onToggleBookmark}
         canDelete={isOwnPost}
         onDelete={onDelete}
       />
+      {deleteError && (
+        <p className="field__error" role="alert">
+          Erreur lors de la suppression : {deleteError}
+        </p>
+      )}
     </article>
   );
 }

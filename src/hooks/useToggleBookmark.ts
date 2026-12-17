@@ -6,7 +6,7 @@ export function useToggleBookmark() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (postId: string): Promise<Post> => {
-      const res = await apiFetch(`/posts/${postId}/bookmark`, { method: "POST" });
+      const res = await apiFetch(`/posts/${postId}/favorite`, { method: "POST" });
       return res.json();
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["posts"] }),

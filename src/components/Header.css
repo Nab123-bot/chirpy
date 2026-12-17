@@ -23,3 +23,77 @@
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* À ajouter dans src/components/Header.css */
+.header__nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header__link.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* À ajouter dans src/index.css */
+.layout__body--single {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+}
+
+.auth-card,
+.profile-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 1rem auto;
+}
+
+.auth-card__input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  margin-top: 0.25rem;
+}
+
+.auth-card__input[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.auth-card__submit {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.auth-card__footer {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.profile-header__handle,
+.profile-header__stats,
+.feed-stats {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.feed-stats {
+  margin: 0 0 0.75rem;
+}

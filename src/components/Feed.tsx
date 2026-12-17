@@ -4,16 +4,24 @@ import "./Feed.css";
 
 interface FeedProps {
   posts: Post[];
+  currentUsername: string;
   searchQuery?: string;
   onToggleLike: (postId: string) => void;
+  onToggleBookmark: (postId: string) => void;
   onDeletePost: (postId: string) => void;
+  failedDeleteId: string | null;
+  deleteError: string | null;
 }
 
 export function Feed({
   posts,
+  currentUsername,
   searchQuery = "",
   onToggleLike,
+  onToggleBookmark,
   onDeletePost,
+  failedDeleteId,
+  deleteError,
 }: FeedProps) {
   const trimmedQuery = searchQuery.trim();
 
@@ -33,8 +41,11 @@ export function Feed({
         <PostCard
           key={post.id}
           post={post}
+          currentUsername={currentUsername}
           onToggleLike={() => onToggleLike(post.id)}
+          onToggleBookmark={() => onToggleBookmark(post.id)}
           onDelete={() => onDeletePost(post.id)}
+          deleteError={failedDeleteId === post.id ? deleteError : null}
         />
       ))}
     </section>
